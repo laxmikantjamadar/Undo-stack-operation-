@@ -1,0 +1,99 @@
+#include <stdio.h>
+#define MAX 100
+
+char stack[MAX];
+int top = -1;
+
+void push(char ch)
+{
+    if (top == MAX - 1)
+    {
+        printf("Stack is full! Cannot type more.\n");
+    }
+    else
+    {
+        top++;
+        stack[top] = ch;
+        printf("Character '%c' added.\n", ch);
+    }
+}
+
+void undo(void)
+{
+    if (top == -1)
+    {
+        printf("Nothing to undo!\n");
+    }
+    else
+    {
+        printf("Undo character: %c\n", stack[top]);
+        top--;
+    }
+}
+
+void display(void)
+{
+    int i;
+
+    printf("Current text: ");
+
+    if (top == -1)
+    {
+        printf("(empty)");
+    }
+    else
+    {
+        for (i = 0; i <= top; i++)
+        {
+            printf("%c", stack[i]);
+        }
+    }
+
+    printf("\n");
+}
+
+int main(void)
+{
+    int choice;
+    char ch;
+
+    while (1)
+    {
+        printf("\n--- TEXT EDITOR ---\n");
+        printf("1. Type a character\n");
+        printf("2. Undo\n");
+        printf("3. Display text\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+
+        if (scanf("%d", &choice) != 1)
+        {
+            printf("Invalid input.\n");
+            return 1;
+        }
+
+        switch (choice)
+        {
+            case 1:
+                printf("Enter character: ");
+                scanf(" %c", &ch);
+                push(ch);
+                break;
+
+            case 2:
+                undo();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                printf("Exiting editor.\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+}
